@@ -1,0 +1,12 @@
+[0;1;32m●[0m vs-ai.service - VS_AI OCR Service
+     Loaded: loaded (]8;;file://hiplet-42777/etc/systemd/system/vs-ai.service/etc/systemd/system/vs-ai.service]8;;; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: [0;1;32mactive (running)[0m since Sun 2025-08-17 20:11:21 UTC; 16ms ago
+   Main PID: 34664 (gunicorn)
+      Tasks: 1 (limit: 2320)
+     Memory: 3.0M (peak: 3.0M)
+        CPU: 13ms
+     CGroup: /system.slice/vs-ai.service
+             └─[0;38;5;245m34664 /root/vs_ai/.venv/bin/python3 /root/vs_ai/.venv/bin/gunicorn -w 2 -k gevent -b 0.0.0.0:5000 --timeout 300 --access-logfile /root/vs_ai/logs/access.log --error-logfile /root/vs_ai/logs/error.log ocr_api:app[0m
+
+Aug 17 20:11:21 hiplet-42777 systemd[1]: vs-ai.service: Scheduled restart job, restart counter is at 3.
+Aug 17 20:11:21 hiplet-42777 systemd[1]: Started vs-ai.service - VS_AI OCR Service.

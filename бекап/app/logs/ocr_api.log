@@ -1,0 +1,194 @@
+2025-08-17 20:45:23,018 ERROR Exception on /health [GET]
+Traceback (most recent call last):
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/app/ocr_api.py", line 44, in health_check
+    return jsonify({
+           ^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/flask/json/__init__.py", line 170, in jsonify
+    return current_app.json.response(*args, **kwargs)  # type: ignore[return-value]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/flask/json/provider.py", line 214, in response
+    f"{self.dumps(obj, **dump_args)}\n", mimetype=self.mimetype
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/flask/json/provider.py", line 179, in dumps
+    return json.dumps(obj, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/flask/json/provider.py", line 121, in _default
+    raise TypeError(f"Object of type {type(o).__name__} is not JSON serializable")
+TypeError: Object of type Version is not JSON serializable
+2025-08-17 20:45:23,025 INFO GET /health 500 44ms
+2025-08-17 20:45:25,922 INFO GET / 404 1ms
+2025-08-17 20:45:25,999 INFO GET /favicon.ico 404 0ms
+2025-08-17 20:51:17,687 INFO GET / 404 1ms
+2025-08-17 20:51:19,652 INFO GET / 404 0ms
+2025-08-17 20:51:20,095 INFO GET / 404 0ms
+2025-08-17 20:51:56,830 INFO GET / 404 1ms
+[2025-08-18 17:16:16,645] ERROR in app: Exception on /health_check [GET]
+Traceback (most recent call last):
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 451, in get_tesseract_version
+    output = subprocess.check_output(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/gevent/subprocess.py", line 413, in check_output
+    with Popen(*popenargs, stdout=PIPE, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/gevent/subprocess.py", line 823, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/gevent/subprocess.py", line 1853, in _execute_child
+    raise child_exception
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/app/ocr_app.py", line 92, in health_check
+    "tesseract_version": pytesseract.get_tesseract_version(),
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 163, in wrapper
+    wrapper._result = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 458, in get_tesseract_version
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+[2025-08-18 17:16:16,673] ERROR in app: Exception on /health_check [GET]
+Traceback (most recent call last):
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 451, in get_tesseract_version
+    output = subprocess.check_output(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/gevent/subprocess.py", line 413, in check_output
+    with Popen(*popenargs, stdout=PIPE, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/gevent/subprocess.py", line 823, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/gevent/subprocess.py", line 1853, in _execute_child
+    raise child_exception
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/app/ocr_app.py", line 92, in health_check
+    "tesseract_version": pytesseract.get_tesseract_version(),
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 163, in wrapper
+    wrapper._result = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 458, in get_tesseract_version
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+[2025-08-18 18:23:32,755] INFO in ocr_app: Successfully processed image: КУЕКУ.jpg
+[2025-08-18 18:23:56,822] INFO in ocr_app: Successfully processed image: Скриншот 10-08-2025 090058.jpg
+[2025-08-18 18:29:14,616] INFO in ocr_app: Successfully processed image: Скриншот 13-08-2025 111803.jpg
+[2025-08-18 18:29:33,514] INFO in ocr_app: Successfully processed image: Скриншот 10-08-2025 090058.jpg
+[2025-08-18 18:32:40,011] INFO in ocr_app: Successfully processed image: my_receipt.jpg
+[2025-08-18 18:37:32,622] INFO in ocr_app: Successfully processed image: Скриншот 10-08-2025 090143.jpg
+[2025-08-18 18:37:50,305] INFO in ocr_app: Successfully processed image: Скриншот 10-08-2025 090058.jpg
+[2025-08-18 19:27:26,544] ERROR in ocr_app: No image part in request
+[2025-08-18 19:39:51,853] INFO in ocr_app: Successfully processed image: Скриншот 10-08-2025 090058.jpg
+[2025-08-18 19:44:43,729] ERROR in ocr_app: No image part in request
+[2025-08-18 19:46:35,043] ERROR in ocr_app: No image part in request
+[2025-08-18 20:03:17,018] INFO in ocr_app: Successfully processed image: 1000084724.jpg
+[2025-08-18 20:03:40,581] INFO in ocr_app: Successfully processed image: 1000084712.jpg
+[2025-08-18 20:34:50,358] INFO in ocr_app: Successfully processed image: 1000084724.jpg
+[2025-08-19 12:35:07,726] INFO in ocr_app: Successfully processed image: 1000084810.jpg
+[2025-08-19 12:35:36,818] INFO in ocr_app: Successfully processed image: 1000084585.jpg
+[2025-08-19 14:27:48,696] INFO in ocr_app: Successfully processed image: Скриншот 13-08-2025 111803.jpg
+[2025-08-19 15:35:57,967] ERROR in ocr_app: No image part in request
+[2025-08-19 15:36:58,951] ERROR in ocr_app: No image part in request
+[2025-08-19 16:30:32,154] ERROR in ocr_app: No image part in request
+[2025-08-19 16:32:04,608] INFO in ocr_app: Successfully processed image: file_18.jpg
+[2025-08-19 16:47:23,898] INFO in ocr_app: Successfully processed image: file_19.jpg
+[2025-08-19 16:51:37,271] INFO in ocr_app: Successfully processed image: file_19.jpg
+[2025-08-19 16:51:49,671] INFO in ocr_app: Successfully processed image: file_19.jpg
+[2025-08-19 16:56:16,824] INFO in ocr_app: Successfully processed image: file_20.jpg
+[2025-08-19 16:59:04,990] INFO in ocr_app: Successfully processed image: file_21.jpg
+[2025-08-19 16:59:51,342] INFO in ocr_app: Successfully processed image: file_21.jpg
+[2025-08-19 17:00:22,205] INFO in ocr_app: Successfully processed image: file_21.jpg
+[2025-08-19 17:01:03,415] INFO in ocr_app: Successfully processed image: file_19.jpg
+[2025-08-19 17:02:02,917] INFO in ocr_app: Successfully processed image: file_19.jpg
+[2025-08-19 17:02:03,135] INFO in ocr_app: Successfully processed image: file_19.jpg
+[2025-08-19 17:02:16,315] INFO in ocr_app: Successfully processed image: file_20.jpg
+[2025-08-19 17:03:11,285] INFO in ocr_app: Successfully processed image: file_20.jpg
+[2025-08-19 17:03:47,693] INFO in ocr_app: Successfully processed image: file_19.jpg
+[2025-08-19 17:04:47,891] INFO in ocr_app: Successfully processed image: file_21.jpg
+[2025-08-19 17:05:35,844] INFO in ocr_app: Successfully processed image: file_20.jpg
+[2025-08-19 17:06:37,599] INFO in ocr_app: Successfully processed image: file_22.jpg
+[2025-08-19 17:07:13,870] INFO in ocr_app: Successfully processed image: file_22.jpg
+[2025-08-19 17:07:48,964] INFO in ocr_app: Successfully processed image: file_22.jpg
+[2025-08-19 17:08:08,938] INFO in ocr_app: Successfully processed image: file_21.jpg
+[2025-08-19 17:08:51,061] INFO in ocr_app: Successfully processed image: file_23.jpg
+[2025-08-19 17:58:19,663] INFO in ocr_app: Successfully processed image: file_24.jpg
+[2025-08-19 18:11:11,673] INFO in ocr_app: Successfully processed image: file_25.jpg
+[2025-08-19 18:12:23,894] INFO in ocr_app: Successfully processed image: file_26.jpg
+[2025-08-19 18:12:40,848] INFO in ocr_app: Successfully processed image: file_27.jpg
+[2025-08-19 18:12:53,405] INFO in ocr_app: Successfully processed image: file_26.jpg
+[2025-08-19 18:13:12,875] INFO in ocr_app: Successfully processed image: file_28.jpg
+[2025-08-19 18:13:35,341] INFO in ocr_app: Successfully processed image: file_29.jpg
+[2025-08-19 18:13:52,617] INFO in ocr_app: Successfully processed image: file_30.jpg
+[2025-08-19 18:14:29,376] INFO in ocr_app: Successfully processed image: file_25.jpg
+[2025-08-19 18:15:18,729] INFO in ocr_app: Successfully processed image: file_28.jpg
+[2025-08-19 18:30:53,584] INFO in ocr_app: Successfully processed image: file_31.jpg
+[2025-08-19 18:30:54,443] INFO in ocr_app: Successfully processed image: file_25.jpg
+[2025-08-19 18:31:39,857] INFO in ocr_app: Successfully processed image: file_32.jpg
+[2025-08-19 18:31:50,830] INFO in ocr_app: Successfully processed image: file_33.jpg
+[2025-08-19 18:32:26,248] INFO in ocr_app: Successfully processed image: file_27.jpg
+[2025-08-19 18:32:48,264] INFO in ocr_app: Successfully processed image: file_34.jpg
+[2025-08-19 18:52:59,166] INFO in ocr_app: Successfully processed image: file_33.jpg
+[2025-08-19 19:55:04,300] INFO in ocr_app: Successfully processed image: file_35.jpg
+[2025-08-19 19:55:49,532] INFO in ocr_app: Successfully processed image: file_36.jpg
+[2025-08-19 19:56:18,799] INFO in ocr_app: Successfully processed image: file_37.jpg
+[2025-08-19 20:54:24,327] INFO in ocr_app: Successfully processed image: my_receipt.jpg
+[2025-08-19 20:54:24,600] INFO in ocr_app: Successfully processed image: my_receipt.jpg
+[2025-08-19 20:54:26,450] INFO in ocr_app: Successfully processed image: my_receipt.jpg
+[2025-08-19 22:04:38,501] ERROR in ocr_app: Error processing image: cannot identify image file <_io.BytesIO object at 0x7f53943ccd60>
+Traceback (most recent call last):
+  File "/root/vs_ai/app/ocr_app.py", line 67, in ocr
+  File "/root/vs_ai/.venv/lib/python3.12/site-packages/PIL/Image.py", line 3580, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file <_io.BytesIO object at 0x7f53943ccd60>

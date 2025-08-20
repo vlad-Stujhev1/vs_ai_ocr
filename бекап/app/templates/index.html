@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VS_Lab OCR Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h1>VS_Lab OCR API Dashboard</h1>
+<ul>
+    <li>Environment: {{ info.environment }}</li>
+    <li>Service: {{ info.service }}</li>
+    <li>Status: {{ info.status }}</li>
+    <li>Tesseract Version: {{ info.tesseract_version }}</li>
+    <li>Supported Languages: {{ info.supported_languages|join(', ') }}</li>
+    <li>API Version: {{ info.version }}</li>
+</ul>
+
+<h2>Upload Image for OCR</h2>
+<form action="/ocr" method="post" enctype="multipart/form-data">
+    <input type="file" name="image" accept="image/*" required>
+    <button type="submit">Upload</button>
+</form>
+</body>
+</html>
